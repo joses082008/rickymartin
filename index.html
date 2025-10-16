@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="shadow">
+    <div class="container-logo"> 
+        <img src="E:\rtftgfy\portal.png" alt="">
+    </div>
+    <div>
+        logo
+    </div>
+    <div>
+        <button id="btn-dark-mode" >Dark Mode</button>    
+    </div>
+</header>
+<section class="main-container">
+    <p>Active Theory Team</p>
+    <h1>Rick and Morty</h1>
+    <SPAn>Television & films / nominee</SPAn>
+</section>
+
+<div class="search">
+    <input class="shadow" type="text" placeholder="Buscar">
+    <button>Buscar</button>
+</div>
+<section id="personajes" class="personajesdelcontainer">
+
+</section>
+<div>
+    <button id="btn-load-more">
+        Cargar mas datos
+    </button>
+</div>
+</body>
+
+<script>
+
+
+
+        function renderLoader(){
+            const contenedor=document.getElementById ('personajes')
+            const loader =document.createElement ('div')
+            loader.setAttribute('id','loader')
+            loader.appendChild(document.createTextNode('Cargando...'))
+            contenedor.appendChild(loader)
+
+        }
+        function hiddenLoader(){
+            const contenedor = document.getElementById('personajes')
+            const loader = document.getElementById('loader')
+            contenedor.removeChild(loader)
+        }
+    async function obtener_personajes() {
+        const url = "https://rickandmortyapi.com/api/character";
+        renderLoader()
+        const response = await fetch (url) 
+            .then(res=> res.json())
+            .catch(err=> console.log(err));
+            const personajes = response.results;
+            info_pages=response?.info
+            console.log('variable response', info_pages); 
+            const contenedor = document.getElementById('personajes')
+            personajes.forEach(element => {
+                const contenedor_personaje = document.createElement('div')
+                const img = document.createElement('img')
+                img.src = element.image
+                contenedor_personaje.appendChild(img)
+                contenedor.appendChild(contenedor_personaje)
+            });
+            hiddenLoader()
+          
+    }
+    function loadMore(){
+        console.log('loadMore');
+    }
+        const btn = document.getElementById('btn-load-more');
+        btn.addEventListener ('click', loadMore);
+        obtener_personajes()
+
+       
+       
+       
+       
+        const darkModeButton = document.getElementById('btn-dark-mode')
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode')
+        
+
+        if (document.body.classList.contains('dark-mode')){
+            darkModeButton.textContent='Light Mode' ;
+
+        } else{
+            darkModeButton.textContent= 'Dark-Mode';
+        }
+
+    }
+              darkModeButton.addEventListener('click',toggleDarkMode )
+
+    
+    
+       </script>
+</html>
